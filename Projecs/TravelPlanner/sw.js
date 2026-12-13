@@ -1,10 +1,28 @@
-const CACHE_NAME = 'travel-plans-v42';
+const CACHE_NAME = 'travel-plans-v47';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
-  './assets/guide-cover-west-sichuan.webp'
+  './planner.css',
+  './planner.js',
+  './assets/icons.js',
+  './atlas.js',
+  './atlas.css',
+  './calendar.css',
+  './calendar.js',
+  './assets/flight.webp',
+  './assets/drive.webp',
+  './assets/rail.webp',
+  './assets/valley.webp',
+  './assets/alpine.webp',
+  './assets/alpine-mobile.webp',
+  './assets/guide-cover-west-sichuan.webp',
+  './assets/kyoto.webp',
+  './assets/dali.webp',
+  './assets/iceland.webp',
+  './assets/venice.webp',
+  './assets/grass.webp'
 ];
 
 self.addEventListener('install', event => {
@@ -17,7 +35,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
-      keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      keys.filter(key => key.startsWith('travel-plans-v') && key !== CACHE_NAME).map(key => caches.delete(key))
     )).then(() => self.clients.claim())
   );
 });

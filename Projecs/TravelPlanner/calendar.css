@@ -1,0 +1,124 @@
+.calendar-display-toolbar {gap:6px}
+.calendar-display-title {display:flex;align-items:center;gap:7px;margin-right:auto}
+.calendar-display-title svg {color:var(--teal)}
+.cal-filter {position:relative;width:44px;height:44px;border:0;color:var(--muted);background:none}
+.cal-filter[aria-expanded=true] {color:var(--teal);background:var(--mist);border-radius:8px}
+.cal-filter.has-filter:after {content:"";position:absolute;width:7px;height:7px;background:#c95221;top:8px;right:9px;border-radius:50%}
+.tag-bar[hidden] {display:none}
+.cal-strip {position:relative;height:46px;margin:0 4px 5px;font-variant-numeric:tabular-nums}
+.cal-strip input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cal-strip:focus-within {outline:2px solid var(--teal);border-radius:6px}
+.cal-bands,.cal-window {position:absolute;top:8px;left:0;right:0;height:11px;border-radius:4px;overflow:hidden;background:#dfe9eb;pointer-events:none}
+.cal-bands i {position:absolute;border-right:1px solid white}
+.cal-window {top:3px;height:21px;border:2px solid var(--ink);background:none;border-radius:6px}
+.cal-hours {position:absolute;top:26px;inset-inline:0;font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.timeline .hour-label {width:46px;flex:none;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.timeline .hour-line {margin-left:0;margin-right:6px;background:#dce7ea}
+.calendar-mode-detail .hour-line:after {content:"";position:absolute;left:46px;right:6px;top:calc(50% + var(--timeline-hour-gap)/2);border-top:1px dashed #e5edee}
+.timeline .create-preview {left:46px;right:6px}
+.timeline .activity-block {
+  container-type:size;box-sizing:border-box;color:#17313d;border-left:3px solid var(--event);
+  padding:0;border-radius:7px;backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:inset 0 -2px white;
+}
+.timeline .activity-block.dragging {outline:2px solid var(--event);box-shadow:0 5px 16px #12363838}
+.activity-content {height:100%;display:flex;align-items:flex-start;padding:10px;gap:10px}
+.cal-copy {flex:1;min-width:0}
+.cal-title,.cal-info {display:flex;align-items:center;gap:7px}
+.cal-title svg {color:var(--event)}
+.activity-title {display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:15px;font-weight:650;line-height:19px;overflow-wrap:anywhere}
+.cal-info {white-space:nowrap;margin-top:5px;font-size:12px;font-variant-numeric:tabular-nums;color:#385263}
+.activity-time {font-weight:600}
+.cal-kind,.cal-duration {overflow:hidden;text-overflow:ellipsis}
+.cal-kind {font-weight:600;color:var(--event)}
+.activity-note {margin-top:7px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,3);white-space:pre-line;overflow:hidden;overflow-wrap:anywhere;color:#374f5b;font-size:13px;line-height:18px}
+.activity-guide-link {flex:none;display:grid;place-items:center;position:relative;overflow:hidden;border:none;padding:0;background:white;border-radius:7px;color:var(--teal);min-width:56px;min-height:44px;font-size:12px;font-weight:650}
+.activity-guide-link img {width:80px;height:78px;object-fit:cover}
+.activity-guide-link span {display:flex;gap:4px;align-items:center}
+.activity-guide-link:has(img:not([hidden])) span {position:absolute;inset:auto 0 0;background:#0c253abe;color:white;justify-content:center;padding:4px}
+@container (height >= 168px) {
+  .activity-guide-link img {width:92px;height:105px}
+  .activity-note {--lines:5}
+}
+@container (height < 128px) {
+  .activity-note {--lines:2}
+}
+@container (height < 105px) {
+  .activity-content {padding:6px 8px;gap:5px}
+  .activity-title {font-size:14px;line-height:18px;-webkit-line-clamp:1}
+  .cal-info {margin-top:2px}
+  .activity-guide-link img {width:62px;height:58px}
+}
+@container (height < 88px) {
+  .activity-note {--lines:1;margin-top:4px}
+}
+@container (height < 70px) or (width < 230px) {
+  .activity-guide-link,.activity-note {display:none}
+}
+@container (width < 275px) {
+  .cal-kind {display:none}
+}
+@container (width < 204px) {
+  .cal-duration,.cal-title svg {display:none}
+  .activity-title {font-size:13px;line-height:17px}
+}
+@container (height < 48px) {
+  .activity-content {padding:0 7px;align-items:center}
+  .cal-copy {display:flex;align-items:center;gap:5px}
+  .cal-title {flex:1;min-width:0}
+  .cal-duration,.cal-kind {display:none}
+  .cal-info {margin:0;font-size:11px}
+  .activity-title {font-size:13px;line-height:16px}
+}
+@container (height < 22px) {
+  .cal-title svg,.cal-info {display:none}
+  .activity-title {line-height:13px;font-size:12px}
+}
+@container (width < 230px) and (height < 48px) {
+  .cal-info {display:none}
+}
+@container (width < 120px) {
+  .cal-info {display:none}
+}
+.activity-block.dragging .cal-info {display:flex}
+.activity-block.dragging .activity-guide-link {display:none}
+@media(max-width:360px){.calendar-display-title svg {display:none}}
+
+.timeline .activity-block {background-image:linear-gradient(color-mix(in srgb,var(--event) 11%,transparent) 0 100%)}
+.cal-leg,.cal-panorama {display:none}
+@container (height >= 134px) and (width >= 224px) {
+  .activity-block:not(.dragging) .cal-leg {position:absolute;display:flex;align-items:center;gap:9px;bottom:12px;left:12px;right:12px;color:var(--event);font-size:12px;font-weight:600}
+  .cal-leg i {display:flex;align-items:center;flex:1;gap:6px}
+  .cal-leg i:before,.cal-leg i:after {content:'';flex:1;border-top:1px dashed currentColor;opacity:.5}
+  .activity-content:has(.cal-leg) .activity-note {--lines:1}
+}
+@container (height >= 180px) and (width >= 224px) {
+  .activity-content:has(.cal-leg) .activity-note {--lines:3}
+  .activity-content:has(.cal-panorama) {flex-direction:column;padding-bottom:40px}
+  .activity-content:has(.cal-panorama) .cal-copy {flex:none;width:100%}
+  .activity-block:not(.dragging) .cal-panorama {
+    display:block;flex:1;min-height:0;max-height:180px;width:100%;object-fit:cover;border-radius:6px;pointer-events:none
+  }
+}
+@container (height >= 226px) and (width >= 224px) {
+  .activity-content:has(.cal-leg) .activity-note {--lines:5}
+}
+@container (height < 288px) {
+  .activity-content:has(.activity-note) .cal-panorama {display:none}
+}
+
+.day-notice,.atlas-day .day-notice {display:flex;align-items:center;gap:7px;color:#864307;background:#fff2d9;width:100%;border:none;border-radius:8px;font:inherit;font-size:14px;min-height:44px;padding:5px 10px;margin:6px 0}
+.day-notice strong {flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.day-notice time {font-size:12px}
+@container (width < 204px) and (height >= 53px) {
+  .activity-content {padding:5px}
+  .activity-title {-webkit-line-clamp:2;line-height:15px}
+  .cal-info {display:flex;font-size:11px;margin-top:2px;line-height:13px}
+}
+@container (height >= 70px) and (height < 105px) {
+  .activity-guide-link img {height:54px}
+}
+@container (height >= 140px) and (width >= 230px) {
+  .activity-content:has(.activity-guide-link) {position:relative}
+  .activity-guide-link {z-index:4}
+}

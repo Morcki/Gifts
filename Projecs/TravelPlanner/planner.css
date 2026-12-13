@@ -1,0 +1,278 @@
+/* Shared surfaces and controls */
+:root {
+  --ink:#122f39; --muted:#59727b; --line:#dfe9e9; --teal:#007d72;
+  --mist:#e4f6f1; --bg:#f6f9f9; --blue:var(--teal); --radius:16px;
+  --shadow:0 5px 18px #163f4809;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+body {color:var(--ink);letter-spacing:0}
+button,input,textarea,select {font-family:inherit;letter-spacing:0}
+button {cursor:pointer}
+button:disabled {cursor:default;opacity:.5}
+:focus-visible {outline:3px solid #d6671b;outline-offset:2px}
+.ui-icon {display:inline-block;flex:none;vertical-align:middle;pointer-events:none}
+.btn,.tool-btn.primary,.sheet-action.primary,.quick-chip.active {background:var(--teal);box-shadow:none;color:white}
+.btn.secondary,.sheet-action.secondary {color:var(--ink);background:#edf3f3}
+.btn,.tool-btn,.quick-chip,.sheet-action {border-radius:12px;justify-content:center;min-height:42px}
+.modal,.sheet {background:white}
+.modal-header h3,.sheet-title,.modal h3 {color:var(--ink);letter-spacing:0}
+.create-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.create-heading h3 {margin:0}
+#importFromCreateBtn {display:flex;align-items:center;gap:5px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--teal);font-size:14px;font-weight:600}
+.modal-body .field-group>label {font-weight:600;color:var(--ink);font-size:14px}
+.modal-body .modern-input {box-shadow:none;border:1px solid var(--line);background:#f7fafa;border-radius:10px;font-size:16px}
+.modal-body .modern-input:focus {border-color:var(--teal);box-shadow:0 0 0 3px var(--mist)}
+.modal-body :is(.range-summary-card,.import-file-card,.import-mode-option.active) {background:var(--mist);border:1px solid #cde7e1;box-shadow:none;border-radius:12px}
+.modal-body :is(.range-summary-title,.range-summary-meta,.import-mode-option.active .import-mode-option-title) {color:#11635d}
+.modal-footer .btn {min-height:46px}
+@media(min-width:760px){
+  .modal-overlay .modal:not(.spot-guide-modal),.sheet-overlay .sheet {margin:auto;border-radius:20px;max-height:90dvh}
+  .modal-overlay .modal:not(.spot-guide-modal)::before {display:none}
+}
+
+/* Library */
+.workspace,.selection-active {max-width:none;padding:0}
+.workspace {background:white;min-height:100dvh}
+.wide-row,.selection-active>.header,.selection-active>.card-grid {width:min(1160px,86%);margin-inline:auto}
+.mast {padding-top:env(safe-area-inset-top);background:white;border-bottom:1px solid #eff4f4}
+.mast .wide-row,.mast nav,.mast button,.trip-actions,.trip-actions button,.section-row,.section-row button,.section-row h2,.trip-text>span,.progress-line,.tile-tools,.trip-heading,.no-favorites button,.view-switch,.view-switch button,.detail-share-btn,.undo-btn {display:flex;align-items:center}
+.workspace button,.view-switch button,.open-trip {border:none;background:none;color:inherit;font:inherit}
+.mast .wide-row {height:76px;justify-content:space-between;gap:18px}
+.mast .brand {gap:10px;font-size:22px;font-weight:800}
+.brand i {display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--teal);color:white;box-shadow:inset 0 1px 4px #fff4}
+.brand svg {transform:translate(-1px,1px)}
+.mast nav {height:100%;gap:38px}
+.mast nav button {position:relative;height:100%;gap:8px;color:#556772;font-size:15px;font-weight:550}
+.mast nav [aria-current="page"],.mast button:hover,.section-row button:hover:not(:disabled) {color:var(--teal)}
+.mast nav [aria-current="page"]::after {content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--teal);border-radius:4px}
+.mast .data-tools {font-size:14px;gap:8px;font-weight:550;min-height:44px}
+.landscape {position:relative;isolation:isolate;overflow:hidden;background:#c6f0fc}
+.landscape picture,.landscape img {display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:cover;pointer-events:none}
+.landscape .wide-row {position:relative}
+.landscape .wide-row {height:max(332px,30vw);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-bottom:24px}
+.landscape h1 {font-size:52px;line-height:1.2;font-weight:800;color:#103741}
+.landscape p {font-size:16px;margin-top:14px;color:#28565f;font-weight:550}
+.landscape p span {margin:0 10px}
+.trip-actions {gap:14px;margin-top:30px}
+.trip-actions button {background:#fffffff2;color:#154047;font-size:16px;font-weight:650;box-shadow:0 4px 14px #16424a12;gap:9px;padding:0 23px;height:50px;border-radius:13px;transition:transform .2s}
+.trip-actions .solid {background:var(--teal);color:white;box-shadow:0 6px 16px #00686126}
+.trip-actions button:hover {transform:translateY(-2px)}
+.trip-actions button:active {transform:scale(.97)}
+.library {padding:36px 0 max(60px,env(safe-area-inset-bottom))}
+.section-row {margin-bottom:18px;gap:24px}
+.section-row h2 {margin-right:auto;gap:10px;font-size:24px;line-height:1.3}
+.section-row h2 svg {color:var(--teal)}
+.section-row small {font-size:16px;color:var(--muted);font-weight:500}
+.section-row button,.no-favorites button {min-height:40px;color:var(--muted);font-weight:500;font-size:14px;gap:6px}
+.section-row #moreTrips,.no-favorites button {color:var(--teal)}
+#cardGrid + #inspiration {margin-top:42px}
+.card-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trip-tile,.plan-card {border-radius:16px;position:relative;background:white;border:1px solid #e3ebed;overflow:hidden;box-shadow:var(--shadow);padding:0;min-width:0;transition:box-shadow .2s;backdrop-filter:none;-webkit-backdrop-filter:none}
+.templates .explore {width:100%;display:block;text-align:left}
+.trip-photo {display:block;width:100%;aspect-ratio:2.04;position:relative;overflow:hidden;background:#d9e9ec}
+.trip-photo img {width:100%;height:100%;object-fit:cover;display:block;transition:transform .48s}
+.duration,.tile-tools,.save-trip {position:absolute;top:14px}
+.duration {left:14px;background:#14323cc9;color:white;font-size:12px;line-height:1;padding:8px 11px;border-radius:18px;font-weight:600;backdrop-filter:blur(8px)}
+.tile-tools,.save-trip {right:14px;gap:7px}
+.templates .save-trip,.tile-tools .plan-card-action {display:grid;place-items:center;background:#fffffff5;border:none;padding:0;color:#173745;height:36px;width:36px;border-radius:50%;box-shadow:0 2px 8px #0b344814}
+.save-trip::after,.tile-tools button::after {content:"";position:absolute;inset:-3px}
+.tile-tools button {position:relative}
+.templates .save-trip[aria-pressed=true] svg {fill:#e75253;color:#e75253}
+.tile-tools .plan-handle::before {display:none}
+.tile-tools .plan-select-toggle.selected {background:var(--teal)}
+.tile-tools .plan-select-toggle.selected::before {color:white}
+.plan-card.selected {box-shadow:0 0 0 2px var(--teal)}
+.trip-text {display:block;padding:18px 20px 20px;position:relative}
+.trip-text strong,.trip-text .open-trip {font-size:20px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;text-align:left}
+.trip-text strong {padding-right:30px}
+.trip-text>span {font-size:14px;gap:6px;color:var(--muted);margin-top:9px;text-align:left}
+.trip-text>.ui-icon {position:absolute;right:20px;top:22px;color:var(--teal)}
+.trip-text .plan-card-route {padding:0;border:none;min-width:0}
+.plan-card-route span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.progress-line {gap:12px;margin-top:18px;color:var(--teal);font-size:12px}
+.progress-line progress {height:6px;flex:1;min-width:0;width:0;accent-color:var(--teal);border:none;border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar {background:#eaf1ef}
+progress::-webkit-progress-value {background:var(--teal)}
+.no-favorites {display:grid;justify-items:center;gap:14px;padding:60px 0;color:var(--muted)}
+.trip-preview .modal-body>img {width:100%;aspect-ratio:2;object-fit:cover;border-radius:10px}
+.trip-preview h3 {font-size:23px;margin-top:16px}
+.trip-preview p {color:var(--muted);font-size:14px;margin:6px 0 16px}
+.preview-stop {display:flex;gap:14px;font-size:15px;border-top:1px solid var(--line);padding:12px 0}
+.preview-stop b {color:var(--teal);min-width:26px}
+.selection-active {padding-top:max(20px,env(safe-area-inset-top))}
+.selection-active>.header {margin-bottom:20px;background:white}
+@media(hover:hover){
+  .trip-tile:hover,.plan-card:hover {box-shadow:0 9px 24px #10374317}
+  .explore:hover img,.plan-card:hover img {transform:scale(1.045)}
+}
+
+/* Day editor */
+.itinerary {max-width:1060px;padding:24px 24px 64px;padding-top:max(24px,env(safe-area-inset-top))}
+.detail-header {gap:8px;margin-bottom:22px}
+.detail-header-main {gap:16px}
+.detail-header .trip-heading {min-width:0;display:block}
+.trip-heading span {display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.back-btn,.detail-share-btn,.undo-btn,.route-collapse-btn {flex:none;border:1px solid var(--line);border-radius:50%;background:white;justify-content:center;height:44px;width:44px;padding:0;color:var(--ink);box-shadow:none}
+.detail-share-btn {color:var(--teal)}
+.day-slider-wrapper {margin-bottom:8px}
+.day-slider {gap:9px;padding:6px 0}
+.day-toggle,.day-toggle.edited {border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:8px 12px;min-width:76px;position:relative}
+.day-toggle.edited::after {content:"";position:absolute;top:5px;right:5px;background:var(--teal);border-radius:50%;width:5px;height:5px}
+.day-toggle.active-day {background:var(--teal);color:white;box-shadow:none;border-color:transparent}
+.day-toggle.active-day::after {background:white}
+.day-toggle-full {display:none}
+.day-toggle-short,.day-toggle-weekday {display:block;font-size:15px;font-weight:650}
+.day-toggle-weekday {font-size:12px;font-weight:500;opacity:.8;margin-top:3px}
+.day-content,.route-panel,.day-guide-panel,.timeline-container {backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:transparent}
+.day-content-inner {padding:0;min-width:0}
+.day-content>div {min-width:0}
+.editor-toolbar {margin:0}
+.editor-day-title {font-size:18px}
+.undo-btn {border:0;background:none;width:auto;gap:6px;color:var(--teal);padding:0 6px}
+.view-switch {border-bottom:1px solid var(--line);gap:24px;margin-bottom:16px}
+.view-switch button {font-size:15px;color:var(--muted);gap:7px;height:44px;border-bottom:3px solid transparent;padding:0 5px;font-weight:600}
+.view-switch [aria-pressed=true] {color:var(--teal);border-bottom-color:var(--teal)}
+.app[data-pane=calendar] [id^=dayRoutePanel-],.app[data-pane=route] :is(.tag-bar,[id^=dayTimelineSection-]) {display:none}
+.route-timeline-stage {background:#f5f9fa;border-radius:10px}
+.route-layer-title,.day-guide-title,.calendar-display-title {color:var(--ink);font-size:16px;font-weight:650}
+.day-guide-panel {padding:0;margin-bottom:10px}
+.day-guide-strip {padding:0 0 5px;gap:12px}
+.day-guide-card {background:white;border-color:var(--line);border-radius:12px}
+.day-guide-card-cover {border-radius:8px;box-shadow:none}
+.day-guide-card-time,.route-guide-link {color:var(--teal)}
+.day-guide-card-badge {background:var(--mist);color:var(--teal)}
+.tag-bar {gap:7px;margin:0 0 10px;padding:3px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
+.tag-chip,.tag-bar>.btn {box-shadow:none;flex:none;font-size:13px;min-height:36px;color:#354d55;background:white!important;border:1px solid var(--line);padding:6px 11px;border-radius:10px;gap:6px}
+.tag-chip i {width:9px;height:9px;border-radius:50%}
+.tag-del {background:var(--bg);color:var(--ink)}
+.calendar-display-segmented {background:#e6efef;box-shadow:none}
+.calendar-display-mode-btn.active {background:white;color:var(--teal)}
+.timeline-container {border:1px solid var(--line);border-radius:12px;background:white}
+.timeline-container {--timeline-compact-hour-gap:56px;--timeline-detail-hour-gap:96px}
+.route-timeline-header .route-zoom-btn {width:36px;height:36px;border-radius:50%;color:var(--teal)}
+.route-timeline-header-label,.day-guide-meta {color:var(--muted);font-size:13px;letter-spacing:0}
+.day-guide-card:only-child {flex:1}
+.day-guide-card-summary {font-size:12px}
+.day-guide-card-title {font-size:14px}
+.trip-text .plan-card-route {background:none;box-shadow:none}
+.time-range-inline input {min-width:0}
+.spot-guide-tab.active {box-shadow:inset 0 -3px var(--teal)}
+.spot-guide-hero::before {background:none}
+.spot-guide-chip-row .spot-guide-chip {background:#123a45bd;color:white;font-variant-numeric:tabular-nums}
+.spot-guide-chip .ui-icon {margin-right:4px}
+.spot-guide-modal .spot-guide-fact strong {font-size:15px;line-height:1.38}
+.spot-guide-facts {background:white}
+@media(min-width:930px) {
+  .app[data-pane=calendar] .day-content-inner:has(.day-guide-panel) {
+    display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 26px
+  }
+  .app[data-pane=calendar] .day-content-inner>:is(.editor-toolbar,.view-switch) {grid-column:1/-1}
+  .app[data-pane=calendar] [id^=dayRouteSection-]:has(.day-guide-panel) {grid-row:3/5;grid-column:2;min-width:0}
+  .app[data-pane=calendar] .day-guide-strip {flex-direction:column;gap:14px}
+  .app[data-pane=calendar] .day-guide-card {flex:0 0 auto;width:100%}
+  .app[data-pane=calendar] .day-guide-card:only-child {display:grid;padding:0;overflow:hidden}
+  .app[data-pane=calendar] .day-guide-card:only-child img {width:100%;height:160px;border-radius:0}
+  .app[data-pane=calendar] .day-guide-card:only-child .day-guide-card-copy {padding:4px 14px 16px;gap:10px}
+  .app[data-pane=calendar] .day-guide-card:only-child .day-guide-card-title {font-size:17px}
+  .app[data-pane=calendar] .day-guide-card:only-child .day-guide-card-summary {font-size:14px;line-height:1.55;-webkit-line-clamp:5}
+  .day-content-inner>* {min-width:0}
+  .day-guide-panel-header {min-height:38px}
+}
+.spot-guide-modal .spot-guide-body {background:var(--bg)}
+.spot-guide-tabs,.spot-guide-section,.spot-guide-facts,.spot-guide-mini-card {border-radius:14px;box-shadow:var(--shadow);border-color:var(--line)}
+.spot-guide-fact strong,.spot-guide-tab.active,.spot-guide-icon-btn {color:var(--teal)}
+.spot-guide-fact small {display:none}
+.spot-guide-tab.active::after {background:var(--teal)}
+.spot-guide-section-title-main {gap:9px}
+.spot-guide-section-title-main svg {color:var(--teal)}
+.spot-guide-modal :is(input,textarea) {font-size:16px}
+@media(max-width:1050px){
+  .wide-row,.selection-active>.header,.selection-active>.card-grid {width:92%}
+  .card-grid {gap:16px}
+  .landscape h1 {font-size:40px}
+  .mast nav {gap:24px}
+  .trip-text {padding:14px}
+  .trip-text>span {font-size:13px}
+  .trip-text strong,.trip-text .open-trip {font-size:18px}
+  .trip-text>.ui-icon {top:17px;right:14px}
+}
+@media(max-width:900px){
+  .mast .wide-row {height:66px}
+  .mast nav {gap:18px}
+  .mast nav button {font-size:14px}
+  .landscape .wide-row {height:290px}
+  .landscape h1 {font-size:34px}
+  .trip-actions {gap:10px;margin-top:22px}
+  .trip-actions button {font-size:14px;height:46px;padding:0 16px}
+  .templates .trip-photo {aspect-ratio:1.55}
+  .trip-text strong,.trip-text .open-trip {font-size:16px}
+  .trip-text>.ui-icon {top:15px}
+  #cardGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .wide-row,.selection-active>.header,.selection-active>.card-grid {width:calc(100% - 36px)}
+  .mast .wide-row {height:auto;gap:0;flex-wrap:wrap}
+  .mast .brand {font-size:19px;gap:8px;height:58px}
+  .mast .brand i {height:32px;width:32px;border-radius:10px}
+  .mast nav {order:3;width:100%;height:44px;justify-content:space-between;gap:4px}
+  .mast nav button {font-size:14px;gap:5px}
+  .mast .data-tools {font-size:13px;gap:6px}
+  .landscape .wide-row {height:clamp(300px,86vw,475px);justify-content:flex-start;padding-top:28px}
+  .landscape img {object-position:center 58%}
+  .landscape h1 {font-size:30px}
+  .landscape p {font-size:13px;margin-top:6px}
+  .trip-actions {margin-top:14px;gap:8px}
+  .trip-actions button {padding:0 12px;gap:5px;height:42px;font-size:14px;border-radius:10px}
+  .trip-actions svg {width:17px}
+  .library {padding-top:18px}
+  .section-row {gap:15px;margin-bottom:12px}
+  .section-row h2 {font-size:19px;gap:6px}
+  .section-row h2 svg {width:21px}
+  .section-row button {font-size:13px;gap:3px}
+  .card-grid,#cardGrid {grid-template-columns:minmax(0,1fr)}
+  .templates .trip-photo,.trip-photo {aspect-ratio:2.12}
+  .trip-text strong,.trip-text .open-trip {font-size:18px}
+  .trip-text>.ui-icon {top:17px}
+  .trip-text {padding:14px 16px 16px}
+  .trip-text>span {margin-top:6px;font-size:13px}
+  #cardGrid + #inspiration {margin-top:24px}
+  .itinerary {padding: max(14px,env(safe-area-inset-top)) 12px max(32px,env(safe-area-inset-bottom))}
+  .detail-header {margin-bottom:14px}
+  .detail-header-main {gap:9px}
+  .detail-header h2 {font-size:20px}
+  .trip-heading span {font-size:11px}
+  .day-toggle,.day-toggle.edited {min-width:62px;padding:7px 9px}
+  .day-slider {gap:7px}
+  .landscape:has(p) .wide-row {padding-top:16px}
+  .landscape:has(p) .trip-actions {margin-top:10px}
+  .editor-day-title {font-size:17px}
+  .view-switch {margin-bottom:12px}
+  .day-guide-title,.calendar-display-title {font-size:15px}
+}
+@media(max-width:365px){
+  .landscape h1 {font-size:25px}
+  .section-row {gap:10px}
+  .section-row h2 {font-size:17px}
+  .mast nav button {font-size:13px}
+  .trip-actions button {padding-inline:9px;font-size:13px}
+  .trip-heading span {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .trip-photo img,.trip-actions button,.day-toggle,.day-content,.modal,.sheet {transition:none;animation:none}
+}
+.route-timeline-tooltip {font-size:13px;letter-spacing:0}
+.route-timeline-svg text[y="14"] {font-size:11px;fill:#506a74}
+.spot-guide-section {scroll-margin-top:10px}
+@media(max-width:760px),(pointer:coarse) {
+  .tag-bar {touch-action:pan-x pan-y pinch-zoom}
+  .timeline-container {overscroll-behavior-y:auto;scroll-behavior:auto}
+  .route-timeline-header .route-zoom-btn,.spot-guide-modal .spot-guide-icon-btn {width:44px;height:44px;font-size:19px}
+  .route-zoom-level {font-size:13px;font-weight:600;color:var(--ink);min-width:32px}
+  .route-timeline-header-label {font-size:15px;color:var(--ink)}
+  .route-timeline-scroll {overscroll-behavior-x:contain}
+  .calendar-display-mode-btn,.spot-guide-tab {min-height:44px;font-size:14px}
+  .spot-guide-route .spot-guide-route-text {font-size:15px;line-height:1.62;overflow-wrap:anywhere}
+  .spot-guide-route-item .spot-guide-route-index {box-shadow:none;background:var(--teal)}
+  .spot-guide-photo-strip {scroll-snap-type:x proximity}
+  .spot-guide-photo-strip>* {scroll-snap-align:start}
+}
